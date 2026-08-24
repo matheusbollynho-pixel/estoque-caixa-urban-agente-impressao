@@ -54,7 +54,7 @@ function registrarErroServidor(token: string, mensagem: string): void {
 
 async function enviarRecibo(config: ConfigAgente, recibo: Buffer): Promise<void> {
   if (config.tipoConexao === "usb") {
-    await enviarParaImpressoraUsb(recibo)
+    await enviarParaImpressoraUsb(recibo, config.nomeCompartilhamento)
     return
   }
   await enviarParaImpressora(config.impressoraHost, config.impressoraPorta, recibo)

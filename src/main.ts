@@ -5,7 +5,7 @@ import { appendFileSync } from "fs"
 import { lerConfig, salvarConfig, configCompleta, type ConfigAgente } from "./config"
 import { iniciarPolling, imprimirTeste, buscarDadosLoja, type StatusAgente } from "./polling"
 import { detectarImpressorasNaRede } from "./deteccao"
-import { listarImpressorasWindows, garantirCompartilhada } from "./impressoraUsb"
+import { listarImpressorasWindows, garantirCompartilhada, gerarNomeCompartilhamento } from "./impressoraUsb"
 
 // Diagnóstico temporário do auto-update: checkForUpdatesAndNotify() só
 // mostra algo pro usuário quando a atualização já foi baixada com sucesso —
@@ -176,7 +176,10 @@ ipcMain.handle("ler-config", () => lerConfig())
 
 ipcMain.handle("salvar-config", async (_evento, config: ConfigAgente) => {
   if (config.tipoConexao === "usb" && config.impressoraUsbNome) {
-    const resultado = await garantirCompartilhada(config.impressoraUsbNome)
+    if (!config.nomeCompartilhamento) {
+      config.nomeCompartilhamento = gerarNomeCompartilhamento()
+    }
+    const resultado = await garantirCompartilhada(config.impressoraUsbNome, config.nomeCompartilhamento)
     if (!resultado.ok) {
       salvarConfig(config)
       return { ok: true, avisoCompartilhamento: resultado.erro }

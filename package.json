@@ -1,6 +1,6 @@
 {
   "name": "estoque-caixa-urban-agente-impressao",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Agente de impressão térmica automática do Estoque & Caixa — roda no computador da loja e imprime o cupom de cada venda na hora.",
   "main": "dist/main.js",
   "scripts": {

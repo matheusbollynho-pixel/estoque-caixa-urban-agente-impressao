@@ -13,6 +13,7 @@ export interface ConfigAgente {
   impressoraHost: string
   impressoraPorta: number
   impressoraUsbNome: string
+  nomeCompartilhamento: string
 }
 
 const CONFIG_PADRAO: ConfigAgente = {
@@ -24,6 +25,7 @@ const CONFIG_PADRAO: ConfigAgente = {
   impressoraHost: "127.0.0.1",
   impressoraPorta: 9100,
   impressoraUsbNome: "",
+  nomeCompartilhamento: "",
 }
 
 function caminhoConfig(): string {
