@@ -182,11 +182,11 @@ ipcMain.handle("salvar-config", async (_evento, config: ConfigAgente) => {
     const resultado = await garantirCompartilhada(config.impressoraUsbNome, config.nomeCompartilhamento)
     if (!resultado.ok) {
       salvarConfig(config)
-      return { ok: true, avisoCompartilhamento: resultado.erro }
+      return { ok: true, avisoCompartilhamento: resultado.erro, config }
     }
   }
   salvarConfig(config)
-  return { ok: true }
+  return { ok: true, config }
 })
 
 ipcMain.handle("imprimir-teste", async (_evento, config: ConfigAgente) => {

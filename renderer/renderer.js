@@ -20,6 +20,7 @@ const statusTexto = document.getElementById("statusTexto")
 const mensagem = document.getElementById("mensagem")
 
 let tipoConexao = "rede"
+let nomeCompartilhamentoAtual = ""
 
 const corPorStatus = {
   ocioso: "#4caf7d",
@@ -91,6 +92,7 @@ function montarConfig() {
     impressoraHost: campoHost.value.trim() || "127.0.0.1",
     impressoraPorta: Number.parseInt(campoPorta.value, 10) || 9100,
     impressoraUsbNome: campoImpressoraUsb.value || "",
+    nomeCompartilhamento: nomeCompartilhamentoAtual,
   }
 }
 
@@ -100,6 +102,7 @@ async function carregar() {
   campoEndereco.value = config.enderecoLoja ?? ""
   campoTelefoneLoja.value = config.telefoneLoja ?? ""
   campoToken.value = config.token ?? ""
+  nomeCompartilhamentoAtual = config.nomeCompartilhamento ?? ""
   campoHost.value = config.impressoraHost ?? "127.0.0.1"
   campoPorta.value = String(config.impressoraPorta ?? 9100)
   selecionarTipoConexao(config.tipoConexao === "usb" ? "usb" : "rede")
@@ -137,6 +140,9 @@ botaoAtualizarImpressoras.addEventListener("click", carregarImpressorasWindows)
 
 botaoSalvar.addEventListener("click", async () => {
   const resultado = await window.agenteEstoqueCaixa.salvarConfig(montarConfig())
+  if (resultado.config) {
+    nomeCompartilhamentoAtual = resultado.config.nomeCompartilhamento ?? nomeCompartilhamentoAtual
+  }
   if (resultado.avisoCompartilhamento) {
     mostrarMensagem(`Salvo, mas não deu pra compartilhar a impressora automaticamente: ${resultado.avisoCompartilhamento}`, "erro")
   } else {
