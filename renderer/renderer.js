@@ -47,6 +47,7 @@ function mostrarStatus(info) {
 function mostrarMensagem(texto, tipo) {
   mensagem.textContent = texto
   mensagem.className = tipo ?? ""
+  if (tipo === "erro") return // fica na tela até a próxima ação — dá tempo de ler/copiar
   setTimeout(() => {
     mensagem.textContent = ""
     mensagem.className = ""
